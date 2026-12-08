@@ -8,8 +8,11 @@ export type Lang = keyof typeof languages;
 export const EMAIL = "adembenlecheb1@gmail.com";
 export const LINKEDIN = "https://www.linkedin.com/in/adem-benlechheb-283476218";
 export const GITHUB = "https://github.com/adem-max";
-/** Only an English CV exists; both languages link to it. */
-export const CV_HREF = "/cv/adem-benlechheb-cv-en.pdf";
+/** One CV per language, under public/. No phone number; employer details kept general. */
+export const CV_HREF: Record<Lang, string> = {
+  en: "/cv/adem-benlechheb-cv-en.pdf",
+  fr: "/cv/adem-benlechheb-cv-fr.pdf",
+};
 
 type Link = { label: string; slug: string };
 type Track = { id: "field" | "software" | "planning"; title: string; body: string; links: Link[] };
@@ -173,7 +176,7 @@ export const copy: Record<Lang, Copy> = {
       title: "Centrales, ateliers de production, et les logiciels qui les font tourner.",
       lede:
         "Ingénieur électricien avec une expérience terrain sur turbines à gaz et réseau électrique. Je construis les outils sur lesquels tourne une usine de production, et je suis ouvert aux postes terrain, logiciel et planification.",
-      cv: "CV (en anglais)",
+      cv: "Télécharger le CV",
       hire: "Travailler ensemble",
       chart: "Usine de démonstration · planning sur trois jours",
       chartLink: "Voir l'outil d'ordonnancement",
