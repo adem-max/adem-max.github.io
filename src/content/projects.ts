@@ -39,9 +39,6 @@ export type Project = {
   coverFigure?: Figure;
 };
 
-const CORE_REPO = "https://github.com/adem-max/dafter-core";
-const COD_REPO = "https://github.com/adem-max/dafter-cod";
-
 const en: Project[] = [
   {
     slug: "ozone-device",
@@ -79,7 +76,6 @@ const en: Project[] = [
         heading: "My part",
         body: [
           "I worked on the electronics and control, including the safety mechanism that detects gas and steps in to shut the system down.",
-          "Some design details are left out here while patent work is in progress.",
         ],
       },
       {
@@ -231,11 +227,7 @@ const en: Project[] = [
       ["Role", "Founder, designer and developer"],
       ["When", "2026"],
       ["Built with", "Python, Frappe v16, ERPNext v16, MariaDB, JavaScript, GitHub Actions"],
-      ["Code", "Two public repositories; the vendor hub is private"],
-    ],
-    links: [
-      { label: "Core on GitHub", href: CORE_REPO },
-      { label: "Online sales on GitHub", href: COD_REPO },
+      ["Code", "Private repositories"],
     ],
     coverFigure: "dafter-stack",
     sections: [
@@ -340,7 +332,6 @@ const fr: Project[] = [
         heading: "Ma part",
         body: [
           "J'ai travaillé sur l'électronique et la commande, dont le mécanisme de sécurité qui détecte le gaz et intervient pour arrêter le système.",
-          "Certains détails de conception ne sont pas présentés ici, une demande de brevet étant en cours.",
         ],
       },
       {
@@ -492,11 +483,7 @@ const fr: Project[] = [
       ["Rôle", "Fondateur, concepteur et développeur"],
       ["Quand", "2026"],
       ["Technologies", "Python, Frappe v16, ERPNext v16, MariaDB, JavaScript, GitHub Actions"],
-      ["Code", "Deux dépôts publics ; le hub éditeur est privé"],
-    ],
-    links: [
-      { label: "Le cœur sur GitHub", href: CORE_REPO },
-      { label: "La vente en ligne sur GitHub", href: COD_REPO },
+      ["Code", "Dépôts privés"],
     ],
     coverFigure: "dafter-stack",
     sections: [
