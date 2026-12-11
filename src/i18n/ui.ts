@@ -87,7 +87,7 @@ export const copy: Record<Lang, Copy> = {
     },
     work: {
       heading: "Projects",
-      note: "Visuals for the plant tools use a synthetic demo plant built on public ISA-95 and IEC standards, not real plant data.",
+      note: "Screenshots and charts of the plant tools run on a fictional plant built on public ISA-95 and IEC standards, not on real plant data.",
       read: "Read the case study",
     },
     experience: {
@@ -218,7 +218,7 @@ export const copy: Record<Lang, Copy> = {
     },
     work: {
       heading: "Projets",
-      note: "Les visuels des outils d'usine viennent d'une usine de démonstration fictive, construite sur les normes publiques ISA-95 et CEI, et non de données réelles.",
+      note: "Les captures et graphiques des outils d'usine tournent sur une usine fictive, construite sur les normes publiques ISA-95 et CEI, et non sur des données réelles.",
       read: "Lire l'étude de cas",
     },
     experience: {

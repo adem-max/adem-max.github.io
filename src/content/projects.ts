@@ -141,7 +141,7 @@ const en: Project[] = [
       {
         heading: "A day with it",
         body: [
-          "The screens below follow the app's real steps, redrawn on a fictional plant. Machine names, products and orders all come from the demo data, not from the plant.",
+          "The screenshots below are the real app on a day of work, run on a fictional plant's data so that nothing from the employer shows: import the ERP export, check what changed, then work the queues.",
         ],
         figure: "scheduler-shots",
       },
@@ -397,7 +397,7 @@ const fr: Project[] = [
       {
         heading: "Une journée avec l'outil",
         body: [
-          "Les écrans ci-dessous suivent les vraies étapes de l'application, redessinées sur une usine fictive. Noms de machines, produits et ordres viennent tous des données de démonstration, pas de l'usine.",
+          "Les captures ci-dessous montrent l'application réelle sur une journée de travail, avec les données d'une usine fictive pour que rien de l'employeur n'apparaisse : importer l'extraction de l'ERP, vérifier ce qui a changé, puis travailler les files.",
         ],
         figure: "scheduler-shots",
       },
