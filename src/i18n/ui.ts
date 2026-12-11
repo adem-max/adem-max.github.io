@@ -21,7 +21,7 @@ type Job = { when: string; role: string; where: string; body: string; current?: 
 export type Copy = {
   meta: { title: string; description: string };
   nav: { work: string; experience: string; hire: string; contact: string; theme: string; menu: string };
-  hero: { eyebrow: string; title: string; lede: string; cv: string; hire: string; chart: string; chartLink: string };
+  hero: { eyebrow: string; title: string; lede: string; cv: string; hire: string; chart: string; chartLink: string; chartAlt: string };
   stats: [string, string][];
   tracks: { heading: string; items: Track[] };
   work: { heading: string; note: string; read: string };
@@ -47,8 +47,9 @@ export const copy: Record<Lang, Copy> = {
         "I'm an electrical engineer with fieldwork on gas turbines and the grid. I build the tools a production plant runs on, and I'm open to field, software and planning roles.",
       cv: "Download CV",
       hire: "Work with me",
-      chart: "Demo plant · three-day schedule",
+      chart: "Scheduling app · fictional plant data",
       chartLink: "See the scheduling tool",
+      chartAlt: "The scheduling app's Gantt: a week of every dated machine, run on a fictional plant's data",
     },
     stats: [
       ["Top of class", "Bachelor's and Master's in electrical engineering"],
@@ -178,8 +179,9 @@ export const copy: Record<Lang, Copy> = {
         "Ingénieur électricien avec une expérience terrain sur turbines à gaz et réseau électrique. Je construis les outils sur lesquels tourne une usine de production, et je suis ouvert aux postes terrain, logiciel et planification.",
       cv: "Télécharger le CV",
       hire: "Travailler ensemble",
-      chart: "Usine de démonstration · planning sur trois jours",
+      chart: "Application d'ordonnancement · données d'une usine fictive",
       chartLink: "Voir l'outil d'ordonnancement",
+      chartAlt: "Le Gantt de l'application d'ordonnancement : une semaine de chaque machine datée, sur les données d'une usine fictive",
     },
     stats: [
       ["Major de promotion", "Licence et master en électrotechnique"],

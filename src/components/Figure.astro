@@ -27,6 +27,7 @@ const { name, lang, compact = false } = Astro.props;
 {name === "dafter-stack" && <DafterStack lang={lang} compact={compact} />}
 {name === "dafter-core-shots" && <DafterShots lang={lang} set="core" />}
 {name === "dafter-cod-shots" && <DafterShots lang={lang} set="cod" />}
+{name === "gantt-shot" && <AppShots lang={lang} set="gantt" />}
 {name === "scheduler-shots" && <AppShots lang={lang} set="scheduler" />}
 {name === "material-shot" && <AppShots lang={lang} set="material" />}
 {name === "productivity-shot" && <PlantShots lang={lang} set="productivity" />}
