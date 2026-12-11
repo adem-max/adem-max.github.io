@@ -3,7 +3,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { copy, CV_HREF, EMAIL, LINKEDIN, type Lang } from "../i18n/ui.ts";
 import { projects } from "../content/projects.ts";
 import Figure from "./Figure.astro";
-import Gantt from "./figures/Gantt.astro";
 
 interface Props {
   lang: Lang;
@@ -32,17 +31,16 @@ const ICONS = {
     <a class="btn quiet" href={LINKEDIN} rel="me noopener">LinkedIn</a>
   </div>
 
-  <!-- The page's one showpiece: the demo plant's schedule, in the frame the case studies use. -->
+  <!-- The page's one showpiece: the real scheduling app's Gantt, run on the fictional plant's data. -->
   <figure class="window">
     <figcaption class="window-bar">
       <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="window-title">{t.hero.chart}</span>
       <a class="window-link" href={url("scheduler")}>{t.hero.chartLink} <span aria-hidden="true">→</span></a>
     </figcaption>
-    <div class="window-body">
-      <div class="chart-wide"><Gantt lang={lang} hero /></div>
-      <div class="chart-narrow"><Gantt lang={lang} hero compact /></div>
-    </div>
+    <a class="window-body shot" href="/img/plant-app/gantt.webp">
+      <img src="/img/plant-app/gantt.webp" alt={t.hero.chartAlt} width="1920" height="1200" />
+    </a>
   </figure>
 
   <dl class="proof">
@@ -247,11 +245,13 @@ const ICONS = {
   .window-link:hover {
     color: var(--accent-text);
   }
-  .window-body {
-    padding: 10px 22px 20px;
+  .window-body.shot {
+    display: block;
+    line-height: 0;
   }
-  .chart-narrow {
-    display: none;
+  .window-body.shot img {
+    width: 100%;
+    height: auto;
   }
 
   .proof {
@@ -376,6 +376,10 @@ const ICONS = {
   }
   .cover.photo {
     padding: 0;
+  }
+  /* App screenshots: show their top-left corner, where the work is. */
+  .cover.photo img[src^="/img/plant-app/"] {
+    object-position: left top;
   }
   .pbody {
     padding: 22px 26px 24px;
@@ -626,15 +630,6 @@ const ICONS = {
     }
     .service {
       grid-template-columns: 1fr;
-    }
-    .chart-wide {
-      display: none;
-    }
-    .chart-narrow {
-      display: block;
-    }
-    .window-body {
-      padding: 14px;
     }
     .window-bar {
       padding-inline: 14px;

@@ -6,18 +6,20 @@ import type { Lang } from "../../i18n/ui.ts";
 
 interface Props {
   lang: Lang;
-  set: "scheduler" | "material";
+  set: "gantt" | "scheduler" | "material";
 }
 const { lang, set } = Astro.props;
 const en = lang === "en";
 
 const SHOTS: Record<Props["set"], [string, string, string][]> = {
-  scheduler: [
+  gantt: [
     [
       "gantt.webp",
       "Every dated machine on one time axis. Green is what has already been made; red marks a job planned to start before the step feeding it has finished.",
       "Toutes les machines datées sur un même axe. En vert, ce qui est déjà fait ; en rouge, un ordre prévu avant la fin de l'étape qui l'alimente.",
     ],
+  ],
+  scheduler: [
     [
       "schedule-queue.webp",
       "One machine's queue after an import: sizes grouped into batches with their changeovers, run time, setups and the end date.",
@@ -67,13 +69,13 @@ const caption = (s: [string, string, string]) => (en ? s[1] : s[2]);
     ))
   }
 </div>
-<p class="note">
+{set !== "gantt" && <p class="note">
   {
     en
       ? "Screenshots of the real app, run on a fictional plant: products, item codes, orders, customers, machine codes and stock are all invented."
       : "Captures de l'application réelle, sur une usine fictive : produits, codes articles, ordres, clients, codes machines et stocks sont inventés."
   }
-</p>
+</p>}
 
 <style>
   .shots {

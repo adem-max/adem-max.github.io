@@ -8,6 +8,7 @@ export type Figure =
   | "ozone-photos"
   | "ozone-results"
   | "gantt"
+  | "gantt-shot"
   | "coverage"
   | "dafter-stack"
   | "dafter-core-shots"
@@ -114,7 +115,7 @@ const en: Project[] = [
       ["When", "2025 – 2026"],
       ["Built with", "Tauri 2, React, TypeScript, Rust, Vitest, SheetJS, ExcelJS"],
     ],
-    coverFigure: "gantt",
+    cover: { src: "/img/plant-app/schedule-queue.webp", alt: "The scheduling app: one machine's queue" },
     sections: [
       {
         heading: "The problem",
@@ -136,7 +137,7 @@ const en: Project[] = [
           "A desktop app that imports the ERP's daily job export and reconciles it with the plan already in place. It keeps the sequence, holds, machine moves and manual speeds, and applies only what changed in the ERP. From that it builds a dated schedule per machine: queues, start and end times, and holds that let the next job move up so no machine time is lost.",
           "Each section gets its schedule as an Excel file made to be read on the floor, and a KPI page shows load and backlog.",
         ],
-        figure: "gantt",
+        figure: "gantt-shot",
       },
       {
         heading: "A day with it",
@@ -175,7 +176,7 @@ const en: Project[] = [
       ["When", "2026"],
       ["Built with", "TypeScript, React, Tauri, Excel and Power Query, Node test runner"],
     ],
-    coverFigure: "coverage",
+    cover: { src: "/img/plant-app/material-shortages.webp", alt: "The planning app: material shortages across open orders" },
     sections: [
       {
         heading: "The problem",
@@ -370,7 +371,7 @@ const fr: Project[] = [
       ["Quand", "2025 – 2026"],
       ["Technologies", "Tauri 2, React, TypeScript, Rust, Vitest, SheetJS, ExcelJS"],
     ],
-    coverFigure: "gantt",
+    cover: { src: "/img/plant-app/schedule-queue.webp", alt: "L'application d'ordonnancement : la file d'une machine" },
     sections: [
       {
         heading: "Le problème",
@@ -392,7 +393,7 @@ const fr: Project[] = [
           "Une application de bureau qui importe l'extraction quotidienne des ordres de l'ERP et la rapproche du planning déjà en place. Elle conserve l'ordre, les blocages, les changements de machine et les vitesses saisies, et n'applique que ce que l'ERP a changé. Elle en tire un planning daté par machine : files, heures de début et de fin, et des blocages qui laissent avancer l'ordre suivant pour ne pas perdre de temps machine.",
           "Chaque section reçoit son planning dans un fichier Excel fait pour être lu en atelier, et une page d'indicateurs montre la charge et le carnet.",
         ],
-        figure: "gantt",
+        figure: "gantt-shot",
       },
       {
         heading: "Une journée avec l'outil",
@@ -431,7 +432,7 @@ const fr: Project[] = [
       ["Quand", "2026"],
       ["Technologies", "TypeScript, React, Tauri, Excel et Power Query, Node test runner"],
     ],
-    coverFigure: "coverage",
+    cover: { src: "/img/plant-app/material-shortages.webp", alt: "L'application de planification : les manques de matière sur les ordres ouverts" },
     sections: [
       {
         heading: "Le problème",
