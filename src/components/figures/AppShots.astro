@@ -1,0 +1,113 @@
+---
+// Real screenshots of the planning app, taken on a fictional plant's data: the products, item
+// codes, orders, customers, machine codes, rates and stock are all made up, so nothing comes
+// from the employer. The first shot of each set spans the full width.
+import type { Lang } from "../../i18n/ui.ts";
+
+interface Props {
+  lang: Lang;
+  set: "scheduler" | "material";
+}
+const { lang, set } = Astro.props;
+const en = lang === "en";
+
+const SHOTS: Record<Props["set"], [string, string, string][]> = {
+  scheduler: [
+    [
+      "gantt.webp",
+      "Every dated machine on one time axis. Green is what has already been made; red marks a job planned to start before the step feeding it has finished.",
+      "Toutes les machines datées sur un même axe. En vert, ce qui est déjà fait ; en rouge, un ordre prévu avant la fin de l'étape qui l'alimente.",
+    ],
+    [
+      "schedule-queue.webp",
+      "One machine's queue after an import: sizes grouped into batches with their changeovers, run time, setups and the end date.",
+      "La file d'une machine après un import : tailles regroupées en lots avec leurs réglages, temps de marche et date de fin.",
+    ],
+    [
+      "control-queue.webp",
+      "Insulation of small cores: colour changes are counted, and each job shows whether the wire it needs is drawn or still waiting.",
+      "Isolation des petits conducteurs : les changements de couleur sont comptés, et chaque ordre montre si son fil est prêt ou encore en attente.",
+    ],
+    [
+      "import-review.webp",
+      "Before an import is applied: what is new, what is already planned, and which jobs have no rate on their machine.",
+      "Avant d'appliquer un import : ce qui est nouveau, ce qui est déjà planifié, et les ordres sans cadence sur leur machine.",
+    ],
+    [
+      "load-balance.webp",
+      "Load balance: days of work per machine, and the moves that bring the busiest machine down.",
+      "Équilibrage : jours de travail par machine, et les déplacements qui soulagent la machine la plus chargée.",
+    ],
+  ],
+  material: [
+    [
+      "material-shortages.webp",
+      "All open orders checked against stock and approved substitutes: which materials run short, by how much, and whether an open purchase order covers it.",
+      "Tous les ordres ouverts confrontés au stock et aux substituts approuvés : quelles matières manquent, de combien, et si une commande d'achat couvre le manque.",
+    ],
+    [
+      "material-stock-check.webp",
+      "Stock check by material family: what to order, what is on order, and what the released jobs still need.",
+      "Contrôle du stock par famille de matières : à commander, en commande, et ce qu'il reste à consommer pour les ordres lancés.",
+    ],
+  ],
+};
+const caption = (s: [string, string, string]) => (en ? s[1] : s[2]);
+---
+
+<div class="shots">
+  {
+    SHOTS[set].map((s) => (
+      <figure>
+        <a href={`/img/plant-app/${s[0]}`} target="_blank" rel="noopener">
+          <img src={`/img/plant-app/${s[0]}`} alt={caption(s)} width="1920" height="1200" loading="lazy" />
+        </a>
+        <figcaption>{caption(s)}</figcaption>
+      </figure>
+    ))
+  }
+</div>
+<p class="note">
+  {
+    en
+      ? "Screenshots of the real app, run on a fictional plant: products, item codes, orders, customers, machine codes and stock are all invented."
+      : "Captures de l'application réelle, sur une usine fictive : produits, codes articles, ordres, clients, codes machines et stocks sont inventés."
+  }
+</p>
+
+<style>
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  figure:first-child {
+    grid-column: 1 / -1;
+  }
+  figure {
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius);
+    border: 1px solid var(--rule);
+  }
+  figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  @media (max-width: 640px) {
+    .shots {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
